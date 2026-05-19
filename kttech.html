@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KT Tech - Computer & Laptop Repair</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0d1117;
+      color: white;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1496171367470-9ed9a91ea931?q=80&w=1600&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: rgba(0, 255, 255, 0.08);
+      border-radius: 50%;
+      top: -150px;
+      right: -150px;
+      filter: blur(40px);
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: rgba(0, 140, 255, 0.08);
+      border-radius: 50%;
+      bottom: -150px;
+      left: -150px;
+      filter: blur(40px);
+    }
+
+    nav {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      z-index: 999;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav h2 {
+      color: #00d4ff;
+      font-size: 28px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    nav ul li a:hover {
+      color: #00d4ff;
+    }
+
+    .hero {
+      max-width: 900px;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 70px;
+      margin-bottom: 20px;
+      color: #00d4ff;
+    }
+
+    .hero p {
+      font-size: 22px;
+      margin-bottom: 35px;
+      color: #d1d5db;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 35px;
+      background: #00d4ff;
+      color: black;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      margin: 10px;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: white;
+    }
+
+    section {
+      padding: 90px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 42px;
+      color: #00d4ff;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #9ca3af;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .service-box {
+      background: #161b22;
+      padding: 35px;
+      border-radius: 20px;
+      transition: 0.3s;
+      border: 1px solid #1f2937;
+    }
+
+    .service-box:hover {
+      transform: translateY(-8px);
+      border-color: #00d4ff;
+    }
+
+    .service-box h3 {
+      color: #00d4ff;
+      margin-bottom: 15px;
+      font-size: 24px;
+    }
+
+    .about {
+      max-width: 1000px;
+      margin: auto;
+      text-align: center;
+      background: #161b22;
+      padding: 50px;
+      border-radius: 20px;
+    }
+
+    .contact {
+      max-width: 900px;
+      margin: auto;
+      background: #161b22;
+      padding: 50px;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .contact h3 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #00d4ff;
+    }
+
+    .contact p {
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 350px;
+      border: none;
+      border-radius: 15px;
+      margin-top: 25px;
+    }
+
+    footer {
+      background: black;
+      text-align: center;
+      padding: 25px;
+      color: #9ca3af;
+      border-top: 1px solid #1f2937;
+    }
+
+    .floating-whatsapp {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      z-index: 999;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    @media(max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero h1 {
+        font-size: 45px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h2>KT Tech</h2>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header id="home">
+    <div class="hero">
+      <h1>KT Tech</h1>
+      <p>
+        Professional Computer Repair, Laptop Repair, PC Retail & Inverter Welding Machine Repair Service in Dharga Town.
+      </p>
+
+      <a class="btn" href="tel:+94719330943">Call Now</a>
+      <a class="btn" href="https://wa.me/94719330943" target="_blank">WhatsApp</a>
+    </div>
+  </header>
+
+  <section id="services">
+    <div class="section-title">
+      <h2>Our Services</h2>
+      <p>Reliable and affordable technical solutions</p>
+    </div>
+
+    <div class="services">
+      <div class="service-box">
+        <h3>Computer Repair</h3>
+        <p>
+          Desktop troubleshooting, hardware replacement, software installation, virus removal and performance upgrades.
+        </p>
+      </div>
+
+      <div class="service-box">
+        <h3>Laptop Repair</h3>
+        <p>
+          Screen replacement, motherboard repair, keyboard replacement, battery issues and complete laptop servicing.
+        </p>
+      </div>
+
+      <div class="service-box">
+        <h3>PC Retail</h3>
+        <p>
+          New and used desktop computers, accessories, monitors, storage devices and custom PC builds.
+        </p>
+      </div>
+
+      <div class="service-box">
+        <h3>Inverter Welding Machine Repair</h3>
+        <p>
+          Professional repair service for inverter welding machines with accurate fault diagnosis and quality repairs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-title">
+      <h2>About KT Tech</h2>
+      <p>Your trusted repair and computer sales partner</p>
+    </div>
+
+    <div class="about">
+      <p>
+        KT Tech provides professional computer and laptop repair services in Kotapitiya, Dharga Town. We focus on reliable repairs, affordable pricing and quality customer service. Whether you need a quick laptop fix, desktop upgrade or inverter welding machine repair, KT Tech is ready to help.
+      </p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-title">
+      <h2>Contact Us</h2>
+      <p>Get in touch with KT Tech today</p>
+    </div>
+
+    <div class="contact">
+      <h3>KT Tech</h3>
+      <p><strong>Phone:</strong> 071 933 0943</p>
+      <p><strong>Location:</strong> Kotapitiya, Dharga Town, Sri Lanka</p>
+      <p><strong>Services:</strong> Computer Repair | Laptop Repair | PC Retail | Welding Machine Repair</p>
+
+      <a class="btn" href="https://wa.me/94719330943" target="_blank">Chat on WhatsApp</a>
+
+      <iframe
+  src="https://www.google.com/maps?q=KT+Tech+Dharga+Town&output=embed"
+  width="100%"
+  height="350"
+  style="border:0; border-radius:15px;"
+  allowfullscreen=""
+  loading="lazy">
+</iframe>
+<a class="btn"
+   href="https://maps.app.goo.gl/kDkQh5AjWzDhgWFJA"
+   target="_blank">
+   Open Shop Location
+</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 KT Tech - All Rights Reserved</p>
+  </footer>
+
+  <a class="floating-whatsapp" href="https://wa.me/94719330943" target="_blank">
+    WhatsApp
+  </a>
+
+</body>
+</html>
